@@ -17,18 +17,18 @@
  *   - cat: video, music, books, study, software, ai, game, social, cloud, telecom, membership, life, delivery（定期便・宅配）, fitness（健康・美容・コンタクト）, other
  */
 window.SUBSCRIPTION_CATALOG = {
-  version: "2026-11-18",
-  fx: { USD: 159, asOf: "2026-11-17", note: "11月17日東京終値 159.44円（OANDA マーケットニュース）を丸めた値" },
+  version: "2026-12-03",
+  fx: { USD: 160, asOf: "2026-11-30", note: "11月30日東京終値 159.62〜63円（みんかぶ・日銀為替市況 午後5時）を丸めた値" },
   services: [
     // ───────── 動画配信 ─────────
     { id: "netflix", name: "Netflix", kana: "ねっとふりっくす ねとふり", cat: "video",
       site: "https://help.netflix.com/ja/node/24926", manage: "https://www.netflix.com/account",
-      ref: "https://gigazine.net/news/20260327-netflix-raises-prices/",
-      checked: "2026-10-27", confidence: "high", note: "日本は2024年10月改定の料金のまま（2026年3月の値上げは米国のみ）",
+      ref: "https://uzurea.net/netflix-price-increase-japan-202611/",
+      checked: "2026-12-03", confidence: "high", note: "2026年11月14日に全プラン値上げ（既存会員は12月14日以降の請求日から新料金）",
       plans: [
-        { id: "ads", name: "広告つきスタンダード", price: 890, c: "1m" },
-        { id: "standard", name: "スタンダード", price: 1590, c: "1m" },
-        { id: "premium", name: "プレミアム", price: 2290, c: "1m" }
+        { id: "ads", name: "広告つきスタンダード", price: 990, c: "1m" },
+        { id: "standard", name: "スタンダード", price: 1790, c: "1m" },
+        { id: "premium", name: "プレミアム", price: 2590, c: "1m" }
       ] },
     { id: "disneyplus", name: "Disney+", kana: "でぃずにーぷらす", cat: "video",
       site: "https://www.disneyplus.com/ja-jp", manage: "https://www.disneyplus.com/ja-jp/account",
@@ -85,8 +85,8 @@ window.SUBSCRIPTION_CATALOG = {
       ] },
     { id: "abema", name: "ABEMAプレミアム", kana: "あべま", cat: "video",
       site: "https://abema.tv/about/premium",
-      ref: "https://selectra.jp/streaming/sports",
-      checked: "2026-10-27", confidence: "mid", note: "情報源によって金額に差あり。公式ページで確認を",
+      ref: "https://help.abema.tv/hc/ja/articles/55297041707545",
+      checked: "2026-12-03", confidence: "high", note: "2026年4月1日改定（公式ヘルプで確認）",
       plans: [
         { id: "premium", name: "プレミアム", price: 1180, c: "1m" },
         { id: "ads", name: "広告つきプレミアム", price: 680, c: "1m" }
@@ -129,7 +129,8 @@ window.SUBSCRIPTION_CATALOG = {
     // ───────── 音楽 ─────────
     { id: "spotify", name: "Spotify Premium", kana: "すぽてぃふぁい すぽてぃ", cat: "music",
       site: "https://www.spotify.com/jp/premium/", manage: "https://www.spotify.com/jp/account/overview/",
-      checked: "2026-10-27", confidence: "high",
+      ref: "https://www.spotify.com/jp/premium/",
+      checked: "2026-12-03", confidence: "high",
       plans: [
         { id: "standard", name: "Standard（個人）", price: 1080, c: "1m" },
         { id: "duo", name: "Duo", price: 1480, c: "1m", seats: 2, note: "同じ住所の2人" },
@@ -320,7 +321,8 @@ window.SUBSCRIPTION_CATALOG = {
       ] },
     { id: "canva", name: "Canva Pro", kana: "きゃんば", cat: "software",
       site: "https://www.canva.com/ja_jp/pricing/",
-      checked: "2026-10-27", confidence: "low", note: "情報源で金額が食い違う。公式ページで確認を",
+      ref: "https://atsoho.com/apps/p/canva",
+      checked: "2026-12-03", confidence: "mid", note: "複数の2026年の記事で同額（年払いは月あたり約983円）",
       plans: [
         { id: "pro-m", name: "Pro（月額）", price: 1180, c: "1m", tier: "pro" },
         { id: "pro-y", name: "Pro（年額）", price: 11800, c: "1y", tier: "pro" }
@@ -505,11 +507,13 @@ window.SUBSCRIPTION_CATALOG = {
     // ───────── スマホ・通信 ─────────
     { id: "ahamo", name: "ahamo", kana: "あはも どこも", cat: "telecom",
       site: "https://ahamo.com/",
-      ref: "https://selectra.jp/telecom/mobile/ahamo-povo-linemo",
-      checked: "2026-10-27", confidence: "high", note: "5分かけ放題つき。機種代は別",
+      ref: "https://www.itmedia.co.jp/mobile/articles/2611/04/news041.html",
+      checked: "2026-12-03", confidence: "high", note: "2026年12月1日に使った量で3段階の料金へ改定（既存契約にも適用）。5分かけ放題つき",
       plans: [
-        { id: "basic", name: "30GB", price: 2970, c: "1m" },
-        { id: "large", name: "大盛り 110GB", price: 4950, c: "1m" }
+        { id: "basic", name: "〜40GB", price: 3135, c: "1m", note: "旧30GBプラン（2,970円）から改定" },
+        { id: "large", name: "大盛り 110GB", price: 4950, c: "1m", note: "2026年11月30日で提供終了" },
+        { id: "60gb", name: "40GB超〜60GB", price: 4125, c: "1m" },
+        { id: "120gb", name: "60GB超〜120GB", price: 5115, c: "1m" }
       ] },
     { id: "linemo", name: "LINEMO", kana: "らいんも そふとばんく", cat: "telecom",
       site: "https://www.linemo.jp/",
@@ -564,7 +568,7 @@ window.SUBSCRIPTION_CATALOG = {
     { id: "amazonprime", name: "Amazonプライム", kana: "あまぞんぷらいむ あまぷら", cat: "membership",
       site: "https://www.amazon.co.jp/amazonprime", manage: "https://www.amazon.co.jp/mc",
       ref: "https://pricey.jp/web/articles/4496",
-      checked: "2026-10-27", confidence: "high", note: "2023年8月改定の価格。米国は2026年に値上げ",
+      checked: "2026-12-03", confidence: "high", note: "2023年8月改定の価格のまま（2026年11月時点）。米国は2026年に値上げ",
       plans: [
         { id: "monthly", name: "月額", price: 600, c: "1m", tier: "standard" },
         { id: "yearly", name: "年額", price: 5900, c: "1y", tier: "standard" },
@@ -622,7 +626,7 @@ window.SUBSCRIPTION_CATALOG = {
     // ───────── 健康・フィットネス ─────────
     { id: "chocozap", name: "chocoZAP", kana: "ちょこざっぷ らいざっぷ", cat: "fitness",
       site: "https://chocozap.jp/",
-      checked: "2026-10-27", confidence: "mid", note: "2025年4月に初期費用廃止",
+      checked: "2026-12-03", confidence: "mid", note: "2025年4月に初期費用廃止。2026年の記事でも同額",
       plans: [{ id: "monthly", name: "月額", price: 3278, c: "1m" }] },
 
     // ───────── 追加（2026-11-14）: ゲーム内の月パス・バトルパス ─────────
@@ -758,11 +762,11 @@ window.SUBSCRIPTION_CATALOG = {
       ] },
     { id: "woltplus", name: "Wolt+", kana: "うぉると", cat: "life",
       site: "https://wolt.com/ja/jpn",
-      ref: "https://www.appbank.net/2025/01/22/iphone-news/2755776.php",
-      checked: "2026-11-14", confidence: "low", note: "2025年1月時点の価格",
+      ref: "https://gourmet.watch.impress.co.jp/docs/news/2088911.html",
+      checked: "2026-12-03", confidence: "high", note: "Woltは2026年3月4日で日本でのサービスを終了（価格は終了前のもの）",
       plans: [
-        { id: "monthly", name: "月額", price: 498, c: "1m", tier: "std" },
-        { id: "yearly", name: "年額", price: 3998, c: "1y", tier: "std" }
+        { id: "monthly", name: "月額", price: 498, c: "1m", tier: "std", note: "提供終了" },
+        { id: "yearly", name: "年額", price: 3998, c: "1y", tier: "std", note: "提供終了" }
       ] },
 
     // ───────── 追加: 定期便・宅配 ─────────
